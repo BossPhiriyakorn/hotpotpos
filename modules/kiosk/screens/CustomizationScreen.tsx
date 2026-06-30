@@ -99,7 +99,19 @@ const CustomizationScreen: React.FC<CustomizationScreenProps> = ({ order, setOrd
     <div className="flex flex-col h-full bg-slate-50">
       <div className="flex-1 overflow-y-auto no-scrollbar">
         <div className="p-6 md:p-12 max-w-7xl mx-auto space-y-12 pb-12">
-        
+
+          {layout.showAddOns && (
+            <div className="space-y-6">
+              <h2 className="text-4xl font-extrabold text-[#6C6C6C] border-b-4 border-[#BF0A30] inline-block pb-2">{t('cust.header_addon')}</h2>
+              <AddOnSelection
+                addOns={addOns}
+                selectedAddOns={order.addOns}
+                onAdd={handleAddOnAdd}
+                onRemove={handleAddOnRemove}
+              />
+            </div>
+          )}
+
           <div className="space-y-6">
               <h2 className="text-4xl font-extrabold text-[#6C6C6C] border-b-4 border-[#BF0A30] inline-block pb-2">{t('cust.header_soup')}</h2>
               <SoupSelection
@@ -116,18 +128,6 @@ const CustomizationScreen: React.FC<CustomizationScreenProps> = ({ order, setOrd
                 levels={spiceLevels}
                 selectedLevel={order.spiceLevel}
                 onSelect={handleSpiceSelect}
-              />
-            </div>
-          )}
-
-          {layout.showAddOns && (
-            <div className="animate-[fade-in_0.5s_ease-in-out] space-y-6">
-              <h2 className="text-4xl font-extrabold text-[#6C6C6C] border-b-4 border-[#BF0A30] inline-block pb-2">{t('cust.header_addon')}</h2>
-              <AddOnSelection
-                addOns={addOns}
-                selectedAddOns={order.addOns}
-                onAdd={handleAddOnAdd}
-                onRemove={handleAddOnRemove}
               />
             </div>
           )}

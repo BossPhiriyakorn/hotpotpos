@@ -11,10 +11,26 @@ export const DINING_LOCATIONS: DiningLocationOption[] = [
 ];
 
 export const COOKING_STYLES: CookingStyleOption[] = [
-  { id: CookingStyle.ReadyToEat, name: 'พร้อมทาน' },
-  { id: CookingStyle.SeparateSoup, name: 'แยกน้ำซุป' },
-  { id: CookingStyle.Uncooked, name: 'ยังไม่ต้ม' },
+  { id: CookingStyle.Boil, name: 'ต้ม' },
+  { id: CookingStyle.DryFry, name: 'ผัดแห้ง' },
+  { id: CookingStyle.Yum, name: 'ยำ' },
+  { id: CookingStyle.SeparateBroth, name: 'แยกน้ำ' },
 ];
+
+/** แปลงรหัส cooking_style (รวมออเดอร์เก่า) เป็นชื่อแสดงผล */
+export const COOKING_STYLE_LABELS: Record<string, string> = {
+  BOIL: 'ต้ม',
+  DRY_FRY: 'ผัดแห้ง',
+  YUM: 'ยำ',
+  SEPARATE_BROTH: 'แยกน้ำ',
+  READY_TO_EAT: 'พร้อมทาน',
+  SEPARATE_SOUP: 'แยกน้ำ',
+  UNCOOKED: 'ยังไม่ต้ม',
+};
+
+export function getCookingStyleLabel(id: string): string {
+  return COOKING_STYLE_LABELS[id] ?? id;
+}
 
 export const SPICE_LEVELS: SpiceLevel[] = [
   { id: 'none', name: 'ไม่เผ็ด', price: 0 },

@@ -1,5 +1,5 @@
-
 import React, { useState, useEffect } from 'react';
+import { getCookingStyleLabel } from '../../constants';
 import type { KitchenOrder, KitchenOrderStatus } from '../../types';
 import SecondaryButton from '../../components/ui/SecondaryButton';
 import apiService from '../../services/api';
@@ -26,8 +26,13 @@ const OrderCard: React.FC<{ order: KitchenOrder & { orderId?: number }; onUpdate
   // Badge Color for Cooking Style
   const getCookingStyleBadge = (style: string) => {
       switch(style) {
+          case 'ผัดแห้ง': return 'bg-orange-100 text-orange-700 border-orange-200';
+          case 'ยำ':
+          case 'ยังไม่ต้ม': return 'bg-amber-100 text-amber-800 border-amber-200';
+          case 'แยกน้ำ':
           case 'แยกน้ำซุป': return 'bg-blue-100 text-blue-700 border-blue-200';
-          case 'ยังไม่ต้ม': return 'bg-orange-100 text-orange-700 border-orange-200';
+          case 'ต้ม':
+          case 'พร้อมทาน':
           default: return 'bg-slate-100 text-slate-700 border-slate-200';
       }
   };
@@ -122,7 +127,7 @@ const KitchenScreen: React.FC<KitchenScreenProps> = ({ onBack }) => {
                 status: (order.status || 'queued') as KitchenOrderStatus,
                 items: order.items || [],
                 diningType: order.dining_location === 'DINE_IN' ? 'dine-in' : 'takeaway',
-                cookingStyle: order.cooking_style || 'พร้อมทาน',
+                cookingStyle: getCookingStyleLabel(order.cooking_style || 'BOIL'),
                 note: order.note || '',
             }));
 

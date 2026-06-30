@@ -23,9 +23,10 @@ export declare enum DiningLocation {
     Takeaway = "TAKEAWAY"
 }
 export declare enum CookingStyle {
-    ReadyToEat = "READY_TO_EAT",
-    SeparateSoup = "SEPARATE_SOUP",
-    Uncooked = "UNCOOKED"
+    Boil = "BOIL",
+    DryFry = "DRY_FRY",
+    Yum = "YUM",
+    SeparateBroth = "SEPARATE_BROTH"
 }
 export interface Order {
     id?: number;

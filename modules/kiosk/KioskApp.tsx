@@ -28,7 +28,7 @@ const initialOrderState: Order = {
   queueNumber: 0,
   diningLocation: null,
   tableNumber: null,
-  cookingStyle: COOKING_STYLES[0], // Default to ReadyToEat
+  cookingStyle: COOKING_STYLES[0], // Default: ต้ม
   note: '',
 };
 

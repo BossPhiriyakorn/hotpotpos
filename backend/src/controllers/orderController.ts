@@ -166,8 +166,12 @@ export const createOrder = async (req: Request, res: Response) => {
       throw new Error('Dining location must be either DINE_IN or TAKEAWAY');
     }
 
-    if (!cooking_style || !['READY_TO_EAT', 'SEPARATE_SOUP', 'UNCOOKED'].includes(cooking_style)) {
-      throw new Error('Cooking style must be one of: READY_TO_EAT, SEPARATE_SOUP, UNCOOKED');
+    const VALID_COOKING_STYLES = [
+      'BOIL', 'DRY_FRY', 'YUM', 'SEPARATE_BROTH',
+      'READY_TO_EAT', 'SEPARATE_SOUP', 'UNCOOKED', // legacy orders
+    ];
+    if (!cooking_style || !VALID_COOKING_STYLES.includes(cooking_style)) {
+      throw new Error('Cooking style must be one of: BOIL, DRY_FRY, YUM, SEPARATE_BROTH');
     }
 
     // Validate soup_id if provided

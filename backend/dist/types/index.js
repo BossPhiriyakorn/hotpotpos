@@ -5,8 +5,9 @@ export var DiningLocation;
 })(DiningLocation || (DiningLocation = {}));
 export var CookingStyle;
 (function (CookingStyle) {
-    CookingStyle["ReadyToEat"] = "READY_TO_EAT";
-    CookingStyle["SeparateSoup"] = "SEPARATE_SOUP";
-    CookingStyle["Uncooked"] = "UNCOOKED";
+    CookingStyle["Boil"] = "BOIL";
+    CookingStyle["DryFry"] = "DRY_FRY";
+    CookingStyle["Yum"] = "YUM";
+    CookingStyle["SeparateBroth"] = "SEPARATE_BROTH";
 })(CookingStyle || (CookingStyle = {}));
 //# sourceMappingURL=index.js.map

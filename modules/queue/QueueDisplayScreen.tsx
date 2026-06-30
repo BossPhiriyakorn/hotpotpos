@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import type { KitchenOrder } from '../../types';
+import { getCookingStyleLabel } from '../../constants';
 import apiService from '../../services/api';
 
 const ReadyOrderCard: React.FC<{ order: KitchenOrder }> = ({ order }) => (
@@ -48,14 +49,14 @@ const QueueDisplayScreen: React.FC<QueueDisplayScreenProps> = ({ onBack }) => {
                     status: 'in-progress' as const,
                     items: order.items || [],
                     diningType: order.dining_location === 'DINE_IN' ? 'dine-in' : 'takeaway',
-                    cookingStyle: order.cooking_style || 'พร้อมทาน',
+                    cookingStyle: getCookingStyleLabel(order.cooking_style || 'BOIL'),
                 })),
                 ...readyOrders.map((order: any) => ({
                     id: order.queue_number || order.id,
                     status: 'done' as const,
                     items: order.items || [],
                     diningType: order.dining_location === 'DINE_IN' ? 'dine-in' : 'takeaway',
-                    cookingStyle: order.cooking_style || 'พร้อมทาน',
+                    cookingStyle: getCookingStyleLabel(order.cooking_style || 'BOIL'),
                 })),
             ];
 

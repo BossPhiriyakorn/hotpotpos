@@ -146,7 +146,7 @@ const SummaryScreen: React.FC<SummaryScreenProps> = ({ order, onBack, onPaymentS
             total_price: order.totalPrice,
             dining_location: order.diningLocation?.id || 'TAKEAWAY',
             table_number: order.tableNumber || null,
-            cooking_style: order.cookingStyle?.id || 'READY_TO_EAT',
+            cooking_style: order.cookingStyle?.id || 'BOIL',
             note: order.note || '',
             payment_method: paymentMethod,
             payment_status: 'pending',

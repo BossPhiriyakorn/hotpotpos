@@ -24,14 +24,25 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 
 dotenv.config();
 
-// Normalize FRONTEND_URL (remove trailing slash) - Must be declared before use
-const frontendUrl = (process.env.FRONTEND_URL || 'http://localhost:5173').replace(/\/$/, '');
+/** Comma-separated FRONTEND_URL / CORS_ORIGINS; dev also allows localhost Vite ports */
+function parseAllowedOrigins(): string[] {
+  const raw = process.env.CORS_ORIGINS || process.env.FRONTEND_URL || 'http://localhost:5173';
+  const origins = raw.split(',').map((o) => o.trim().replace(/\/$/, '')).filter(Boolean);
+  if (process.env.NODE_ENV !== 'production') {
+    for (const o of ['http://localhost:5173', 'http://127.0.0.1:5173', 'http://localhost:3000']) {
+      if (!origins.includes(o)) origins.push(o);
+    }
+  }
+  return origins;
+}
+
+const allowedOrigins = parseAllowedOrigins();
 
 const app = express();
 const httpServer = createServer(app);
 const io = new Server(httpServer, {
   cors: {
-    origin: frontendUrl,
+    origin: allowedOrigins,
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     credentials: true,
   },
@@ -39,7 +50,19 @@ const io = new Server(httpServer, {
 
 // Middleware
 app.use(cors({
-  origin: frontendUrl,
+  origin: (origin, callback) => {
+    if (!origin) {
+      callback(null, true);
+      return;
+    }
+    const normalized = origin.replace(/\/$/, '');
+    if (allowedOrigins.includes(normalized)) {
+      callback(null, true);
+    } else {
+      console.warn(`CORS blocked origin: ${origin}`);
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   credentials: true,
 }));
 // Increase body size limit to 50MB to support Base64 image uploads
@@ -126,7 +149,7 @@ const PORT = process.env.PORT || 3001;
 httpServer.listen(PORT, () => {
   console.log(`🚀 Backend server running on http://localhost:${PORT}`);
   console.log(`📊 Database: ${process.env.DB_NAME}@${process.env.DB_HOST}:${process.env.DB_PORT}`);
-  console.log(`🌐 Frontend URL: ${process.env.FRONTEND_URL}`);
+  console.log(`🌐 Allowed CORS origins: ${allowedOrigins.join(', ')}`);
   console.log(`🔌 Socket.io enabled for real-time updates`);
 });
 
